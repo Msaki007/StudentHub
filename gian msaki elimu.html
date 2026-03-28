@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Student Resource Hub Pro | Msaidizi Bora wa Wanafunzi</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        /* ALL YOUR EXISTING STYLES REMAIN EXACTLY THE SAME */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #eef2ff 100%);
+            color: #0f172a;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 10px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Premium Navigation */
+        .navbar {
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(59,130,246,0.1);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .logo-icon i {
+            font-size: 22px;
+            color: white;
+        }
+        .logo h1 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #334155;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .nav-links a:hover {
+            color: #3b82f6;
+        }
+        .btn-login, .btn-signup {
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-login {
+            background: transparent;
+            border: 2px solid #3b82f6;
+            color: #3b82f6 !important;
+        }
+        .btn-login:hover {
+            background: #3b82f6;
+            color: white !important;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(59,130,246,0.3);
+        }
+        .btn-signup {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white !important;
+            border: none;
+        }
+        .btn-signup:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(139,92,246,0.4);
+        }
+        .user-welcome {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: linear-gradient(135deg, #eef2ff, #f3e8ff);
+            padding: 8px 20px;
+            border-radius: 50px;
+            border: 1px solid rgba(59,130,246,0.2);
+        }
+        .user-welcome i {
+            color: #3b82f6;
+            font-size: 20px;
+        }
+        .logout-btn {
+            background: none;
+            border: none;
+            color: #ef4444;
+            cursor: pointer;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+        .logout-btn:hover {
+            background: #fee2e2;
+        }
+        .menu-toggle {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #3b82f6;
+        }
+
+        /* Hero Section with Lighter Slideshow */
+        .hero-premium {
+            background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+            padding: 40px 0 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Lighter Slideshow Container */
+        .slideshow-lighter {
+            max-width: 1200px;
+            margin: 0 auto;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        .slideshow-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+        }
+        .slide-item {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            border-radius: 28px;
+            overflow: hidden;
+        }
+        .slide-item.active {
+            opacity: 1;
+        }
+        .slide-item img, .slide-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .slide-caption-lighter {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 40px 30px 30px;
+            text-align: left;
+        }
+        .slide-caption-lighter h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .slide-caption-lighter p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        .slide-caption-lighter .btn-watch {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 24px;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 40px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .slide-caption-lighter .btn-watch:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateX(5px);
+        }
+        .slideshow-controls {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+        .slideshow-controls button {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.9);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #1e3a8a;
+            font-size: 18px;
+        }
+        .slideshow-controls button:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+        .slideshow-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 10;
+        }
+        .dot-lighter {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .dot-lighter.active {
+            background: white;
+            width: 25px;
+            border-radius: 10px;
+        }
+        .dot-lighter:hover {
+            background: white;
+            transform: scale(1.2);
+        }
+
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+            margin-top: 50px;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-text {
+            flex: 1;
+            animation: fadeInUp 0.8s ease;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .hero-text .badge {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(59,130,246,0.3);
+        }
+        .hero-text h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            font-family: 'Poppins', sans-serif;
+            color: #0f172a;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        .hero-text p {
+            font-size: 1.1rem;
+            color: #475569;
+            margin-bottom: 35px;
+        }
+        .search-box-premium {
+            background: white;
+            border-radius: 60px;
+            padding: 5px 5px 5px 25px;
+            display: flex;
+            max-width: 550px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+        .search-box-premium input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            background: transparent;
+        }
+        .search-box-premium button {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border: none;
+            padding: 14px 32px;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .search-box-premium button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(59,130,246,0.4);
+        }
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        .stat-premium {
+            text-align: center;
+        }
+        .stat-number-premium {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1e3a8a;
+        }
+        .stat-label-premium {
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+        .hero-image {
+            flex: 1;
+            text-align: center;
+            animation: float 4s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        .hero-image i {
+            font-size: 280px;
+            color: rgba(59,130,246,0.1);
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 80px 0;
+            background: white;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .section-header .subtitle {
+            color: #3b82f6;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+        }
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            font-family: 'Poppins', sans-serif;
+            margin-top: 10px;
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .feature-card {
+            background: white;
+            border-radius: 24px;
+            padding: 35px 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(59,130,246,0.1), transparent);
+            transition: left 0.5s;
+        }
+        .feature-card:hover::before {
+            left: 100%;
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 40px rgba(59,130,246,0.15);
+            border-color: #3b82f6;
+        }
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #eef2ff, #f3e8ff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        .feature-icon i {
+            font-size: 40px;
+            color: #3b82f6;
+        }
+        .feature-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            color: #0f172a;
+        }
+        .feature-card p {
+            color: #64748b;
+        }
+
+        /* Rest of styles remain the same as your original */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .modal-content {
+            background: white;
+            margin: 40px auto;
+            padding: 0;
+            border-radius: 32px;
+            max-width: 900px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        .close {
+            position: absolute;
+            right: 25px;
+            top: 25px;
+            font-size: 32px;
+            cursor: pointer;
+            color: #94a3b8;
+            z-index: 10;
+            transition: all 0.3s ease;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .close:hover {
+            color: #ef4444;
+            transform: rotate(90deg);
+        }
+
+        /* Animated Signup Form Premium */
+        .signup-wrapper-premium {
+            display: flex;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 32px;
+            overflow: hidden;
+        }
+        .character-side-premium {
+            flex: 1;
+            background: rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 50px 30px;
+            text-align: center;
+        }
+        .character-side-premium img {
+            width: 100%;
+            max-width: 220px;
+            animation: floatCharacter 3s ease-in-out infinite;
+        }
+        @keyframes floatCharacter {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        .character-side-premium h3 {
+            color: white;
+            margin-top: 20px;
+            font-size: 1.3rem;
+        }
+        .character-side-premium p {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.85rem;
+        }
+        .form-side-premium {
+            flex: 1.5;
+            padding: 40px;
+            background: white;
+        }
+        .form-side-premium h2 {
+            color: #0f172a;
+            margin-bottom: 8px;
+            font-size: 1.8rem;
+        }
+        .form-side-premium p {
+            color: #64748b;
+            font-size: 0.85rem;
+            margin-bottom: 25px;
+        }
+        .input-group-premium {
+            margin-bottom: 18px;
+        }
+        .input-group-premium label {
+            display: block;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #334155;
+        }
+        .input-group-premium input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+        .input-group-premium input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+        }
+        .btn-premium {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border: none;
+            border-radius: 40px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59,130,246,0.3);
+        }
+
+        /* Library Premium Styles */
+        .library-premium {
+            padding: 20px;
+        }
+        .level-tabs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            background: #f1f5f9;
+            padding: 8px;
+            border-radius: 60px;
+        }
+        .level-tab {
+            flex: 1;
+            padding: 12px;
+            background: transparent;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        .level-tab.active {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            box-shadow: 0 5px 15px rgba(59,130,246,0.3);
+        }
+        .class-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 12px;
+            margin: 20px 0;
+        }
+        .class-card {
+            padding: 12px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .class-card:hover {
+            background: #eef2ff;
+            transform: translateY(-3px);
+        }
+        .class-card.active {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            border-color: transparent;
+        }
+        .subjects-grid-premium {
+            margin-top: 30px;
+        }
+        .subject-card-premium {
+            background: #f8fafc;
+            padding: 16px 20px;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 4px solid #3b82f6;
+        }
+        .subject-card-premium:hover {
+            background: #eef2ff;
+            transform: translateX(8px);
+        }
+        .subject-card-premium .subject-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .subject-card-premium i {
+            font-size: 24px;
+            color: #3b82f6;
+        }
+        .subject-card-premium span {
+            font-weight: 500;
+        }
+        .subject-card-premium .subject-arrow {
+            color: #94a3b8;
+        }
+
+        /* Subject Detail Premium */
+        .subject-detail-premium {
+            padding: 30px;
+        }
+        .note-card-premium {
+            background: linear-gradient(135deg, #f8fafc, #ffffff);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            border: 1px solid #e2e8f0;
+        }
+        .note-text {
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #334155;
+        }
+        .ai-summarize-btn {
+            background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        .ai-summarize-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(139,92,246,0.4);
+        }
+        .summary-result-premium {
+            background: #fef3c7;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 15px;
+            display: none;
+            border-left: 4px solid #f59e0b;
+        }
+        .paper-item-premium {
+            background: #f8fafc;
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .download-btn-premium {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .download-btn-premium:hover {
+            background: #2563eb;
+            transform: scale(1.02);
+        }
+
+        /* Footer Premium */
+        .footer-premium {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+        .footer-grid-premium {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-col-premium h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        .footer-col-premium p {
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .social-icons i {
+            font-size: 22px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #64748b;
+        }
+        .social-icons i:hover {
+            color: #3b82f6;
+            transform: translateY(-3px);
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #1e293b;
+        }
+
+        /* Loading Spinner */
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 8px;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                background: white;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                padding: 24px;
+                box-shadow: 0 20px 35px rgba(0,0,0,0.1);
+                border-radius: 0 0 20px 20px;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .hero-text h2 {
+                font-size: 2rem;
+            }
+            .hero-image i {
+                font-size: 180px;
+            }
+            .signup-wrapper-premium {
+                flex-direction: column;
+            }
+            .character-side-premium {
+                padding: 30px;
+            }
+            .slideshow-container {
+                height: 350px;
+            }
+            .slide-caption-lighter h3 {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo" onclick="scrollToSection('home')">
+            <div class="logo-icon">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h1>StudentHub <span style="font-size:0.8rem; color:#8b5cf6;">Pro</span></h1>
+        </div>
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+        <div class="nav-links" id="nav-links">
+            <a href="#" onclick="scrollToSection('home')">Nyumbani</a>
+            <a href="#" onclick="scrollToSection('features')">Vipengele</a>
+            <a href="#" onclick="openLibrary()">Maktaba</a>
+            <a href="#" onclick="scrollToSection('contact')">Wasiliana</a>
+            <div id="auth-buttons">
+                <a class="btn-login" onclick="openLoginModal()">Ingia</a>
+                <a class="btn-signup" onclick="openSignupModal()">Jisajili Bure</a>
+            </div>
+            <div id="user-info" style="display: none;">
+                <div class="user-welcome">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="userName"></span>
+                    <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Toka</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <!-- Hero Section with Lighter Slideshow -->
+    <section class="hero-premium" id="home">
+        <div class="container">
+            <!-- Lighter Slideshow with Videos and Images -->
+            <div class="slideshow-lighter" data-aos="fade-up">
+                <div class="slideshow-container" id="slideshowContainer">
+                    <!-- Slide 1 - Video (Educational) -->
+                    <div class="slide-item active" data-slide="0">
+                        <iframe width="100%" height="100%" src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=0&controls=1&rel=0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="pointer-events: none;"></iframe>
+                        <div class="slide-caption-lighter">
+                            <h3>📚 Jifunze Kisasa na Teknolojia</h3>
+                            <p>Video za elimu zinazokusaidia kuelewa masomo kwa urahisi zaidi</p>
+                            <a href="#" class="btn-watch" onclick="event.preventDefault(); alert('Video inaanza! Angalia maktaba yetu kwa video zaidi.');"><i class="fas fa-play"></i> Tazama Video</a>
+                        </div>
+                    </div>
+                    <!-- Slide 2 - Image -->
+                    <div class="slide-item" data-slide="1">
+                        <img src="https://picsum.photos/id/20/1200/500" alt="Wanafunzi wakijifunza">
+                        <div class="slide-caption-lighter">
+                            <h3>🎓 Maktuba Kamili ya Masomo</h3>
+                            <p>Pata notes, past papers, na miongozo ya masomo yote</p>
+                        </div>
+                    </div>
+                    <!-- Slide 3 - Video (Educational) -->
+                    <div class="slide-item" data-slide="2">
+                        <iframe width="100%" height="100%" src="https://www.youtube.com/embed/5MgBikgcWnY?autoplay=0&controls=1&rel=0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="pointer-events: none;"></iframe>
+                        <div class="slide-caption-lighter">
+                            <h3>🤖 Msaidizi wa AI wa Kujifunza</h3>
+                            <p>Uliza maswali yako na upate majibu papo hapo</p>
+                            <a href="#" class="btn-watch" onclick="event.preventDefault(); openAIAssistant();"><i class="fas fa-robot"></i> Jaribu AI Sasa</a>
+                        </div>
+                    </div>
+                    <!-- Slide 4 - Image -->
+                    <div class="slide-item" data-slide="3">
+                        <img src="https://picsum.photos/id/26/1200/500" alt="Warsha ya Elimu">
+                        <div class="slide-caption-lighter">
+                            <h3>👥 Warsha na Semina za Kitaaluma</h3>
+                            <p>Jiunge na warsha za kuongeza ujuzi na kujiandaa kwa mitihani</p>
+                        </div>
+                    </div>
+                    <!-- Slide 5 - Video (Educational) -->
+                    <div class="slide-item" data-slide="4">
+                        <iframe width="100%" height="100%" src="https://www.youtube.com/embed/SvppNvPKHPs?autoplay=0&controls=1&rel=0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="pointer-events: none;"></iframe>
+                        <div class="slide-caption-lighter">
+                            <h3>📖 Past Papers na Mitihani ya Zamani</h3>
+                            <p>Jifunze kutokana na mitihani ya miaka iliyopita</p>
+                            <a href="#" class="btn-watch" onclick="event.preventDefault(); openLibrary();"><i class="fas fa-download"></i> Pakua Past Papers</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="slideshow-controls">
+                    <button id="prevSlide"><i class="fas fa-chevron-left"></i></button>
+                    <button id="nextSlide"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="slideshow-dots" id="slideshowDots"></div>
+            </div>
+
+            <div class="hero-grid">
+                <div class="hero-text" data-aos="fade-right">
+                    <span class="badge"><i class="fas fa-star"></i> Elimu Bora, Wote Wanaweza</span>
+                    <h2>Rasilimali Zote Za Wanafunzi<br>Mahali Pamoja</h2>
+                    <p>Pata maelezo, mitihani ya zamani, miongozo, na zana za kusoma kwa urahisi. StudentHub Pro imekusaidia kufaulu.</p>
+                    <div class="search-box-premium">
+                        <input type="text" id="searchInput" placeholder="🔍 Tafuta somo, nyaraka au mwalimu...">
+                        <button onclick="searchResource()"><i class="fas fa-search"></i> Tafuta</button>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-premium">
+                            <div class="stat-number-premium" id="docCount">0+</div>
+                            <div class="stat-label-premium">Nyaraka</div>
+                        </div>
+                        <div class="stat-premium">
+                            <div class="stat-number-premium" id="studentCount">0+</div>
+                            <div class="stat-label-premium">Wanafunzi</div>
+                        </div>
+                        <div class="stat-premium">
+                            <div class="stat-number-premium" id="courseCount">0+</div>
+                            <div class="stat-label-premium">Masomo</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image" data-aos="fade-left">
+                    <i class="fas fa-chalkboard-user"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <div class="subtitle">VIPENGELE VYETU</div>
+                <h2>Kwa Nini Uchague StudentHub Pro?</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100" onclick="openLibrary()">
+                    <div class="feature-icon"><i class="fas fa-book-open"></i></div>
+                    <h3>Maktaba Kamili</h3>
+                    <p>Masomo 90+ yenye notes na past papers za kila darasa</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200" onclick="openAIAssistant()">
+                    <div class="feature-icon"><i class="fas fa-robot"></i></div>
+                    <h3>Msaidizi wa AI</h3>
+                    <p>Fupisha notes, jibu maswali, na ujifunze kwa akili bandia</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="300" onclick="openSchedule()">
+                    <div class="feature-icon"><i class="fas fa-calendar-alt"></i></div>
+                    <h3>Ratiba ya Mitihani</h3>
+                    <p>Angalia tarehe muhimu na jipange kwa wakati</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- All modals remain the same as your original code -->
+<!-- Login Modal -->
+<div id="loginModal" class="modal">
+    <div class="modal-content" style="max-width: 450px;">
+        <span class="close" onclick="closeLoginModal()">&times;</span>
+        <div style="padding: 40px;">
+            <div style="text-align: center; margin-bottom: 30px;">
+                <div class="logo-icon" style="margin: 0 auto 15px; width: 60px; height: 60px;">
+                    <i class="fas fa-graduation-cap" style="font-size: 30px;"></i>
+                </div>
+                <h2 style="color: #0f172a;">Karibu Tena!</h2>
+                <p style="color: #64748b;">Ingia kwenye akaunti yako</p>
+            </div>
+            <div class="input-group-premium"><label>Barua pepe</label><input type="email" id="loginEmail" placeholder="mwanafunzi@example.com"></div>
+            <div class="input-group-premium"><label>Nenosiri</label><input type="password" id="loginPassword" placeholder="Nenosiri lako"></div>
+            <div id="loginError" class="error-message" style="color: #ef4444; font-size: 0.8rem; margin-bottom: 15px; display: none;"></div>
+            <button class="btn-premium" onclick="login()"><i class="fas fa-arrow-right"></i> Ingia</button>
+            <p style="text-align: center; margin-top: 20px; color: #64748b;">Huna akaunti? <span style="color:#3b82f6; cursor:pointer; font-weight:600;" onclick="closeLoginModal(); openSignupModal()">Jisajili sasa</span></p>
+        </div>
+    </div>
+</div>
+
+<!-- Animated Signup Modal -->
+<div id="signupModal" class="modal">
+    <div class="modal-content" style="max-width: 850px; overflow: hidden;">
+        <span class="close" onclick="closeSignupModal()">&times;</span>
+        <div class="signup-wrapper-premium">
+            <div class="character-side-premium">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJpbmZ6Znd4ZzR6bmZ6Znd4ZzR6bmZ6Znd4ZzR6bmZ6Znd4ZzR6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/3o7TKMGpxxmsY5u8C4/giphy.gif" alt="Walking character">
+                <h3>Karibu Family!</h3>
+                <p>Jiunge na wanafunzi wengine 5000+</p>
+            </div>
+            <div class="form-side-premium">
+                <h2>Jisajili Bure</h2>
+                <p>Anza safari yako ya kujifunza leo</p>
+                <div class="input-group-premium"><label>Jina Kamili</label><input type="text" id="signupFullName" placeholder="Mwanafunzi Mohamed"></div>
+                <div class="input-group-premium"><label>Barua pepe</label><input type="email" id="signupEmail" placeholder="mwanafunzi@example.com"></div>
+                <div class="input-group-premium"><label>Namba ya Simu (10 digits)</label><input type="tel" id="signupPhone" placeholder="0712345678"></div>
+                <div class="input-group-premium"><label>Nenosiri</label><input type="password" id="signupPassword" placeholder="Angalau herufi 6"></div>
+                <div class="input-group-premium"><label>Thibitisha Nenosiri</label><input type="password" id="signupConfirm" placeholder="Thibitisha nenosiri"></div>
+                <div id="signupError" class="error-message" style="color: #ef4444; font-size: 0.8rem; margin-bottom: 10px; display: none;"></div>
+                <div id="signupSuccess" class="success-message" style="color: #10b981; font-size: 0.8rem; margin-bottom: 10px; display: none;"></div>
+                <button class="btn-premium" id="signupBtn" onclick="signup()"><i class="fas fa-user-plus"></i> Jisajili Sasa</button>
+                <p style="text-align: center; margin-top: 15px; color: #64748b;">Tayari una akaunti? <span style="color:#3b82f6; cursor:pointer; font-weight:600;" onclick="closeSignupModal(); openLoginModal()">Ingia hapa</span></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Library Modal -->
+<div id="libraryModal" class="modal">
+    <div class="modal-content" style="max-width: 900px;">
+        <span class="close" onclick="closeLibraryModal()">&times;</span>
+        <div class="library-premium">
+            <div class="level-tabs">
+                <button class="level-tab" onclick="selectLibraryLevel('primary', this)">📚 Primary (Darasa 1-7)</button>
+                <button class="level-tab" onclick="selectLibraryLevel('olevel', this)">📖 O-Level (Kidato 1-4)</button>
+                <button class="level-tab" onclick="selectLibraryLevel('alevel', this)">🎓 A-Level (Kidato 5-6)</button>
+            </div>
+            <div id="libraryClassButtons"></div>
+            <div id="subjectsContainer" class="subjects-grid-premium"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Subject Detail Modal -->
+<div id="subjectDetailModal" class="modal">
+    <div class="modal-content" style="max-width: 750px;">
+        <span class="close" onclick="closeSubjectDetailModal()">&times;</span>
+        <div id="subjectDetailContent" class="subject-detail-premium"></div>
+    </div>
+</div>
+
+<!-- Schedule Modal -->
+<div id="scheduleModal" class="modal">
+    <div class="modal-content" style="max-width: 500px;">
+        <span class="close" onclick="closeScheduleModal()">&times;</span>
+        <div style="padding: 30px;">
+            <h2 style="margin-bottom: 20px;"><i class="fas fa-calendar-alt"></i> Ratiba ya Mitihani 2025</h2>
+            <div style="background: #f8fafc; padding: 20px; border-radius: 16px; margin-bottom: 15px;"><h4>📅 Mitihani ya Mid-Term</h4><p>Tarehe: 15 - 25 Aprili 2025</p></div>
+            <div style="background: #f8fafc; padding: 20px; border-radius: 16px; margin-bottom: 15px;"><h4>📅 Mitihani ya Mwisho wa Muhula</h4><p>Tarehe: 10 - 25 Juni 2025</p></div>
+            <div style="background: #f8fafc; padding: 20px; border-radius: 16px;"><h4>📅 Matokeo ya Mitihani</h4><p>Yatatangazwa: 15 Julai 2025</p></div>
+        </div>
+    </div>
+</div>
+
+<!-- Consultation Modal -->
+<div id="consultationModal" class="modal">
+    <div class="modal-content" style="max-width: 550px;">
+        <span class="close" onclick="closeConsultationModal()">&times;</span>
+        <div style="padding: 30px;">
+            <h2 style="margin-bottom: 20px;"><i class="fas fa-users"></i> Washauri Wetu</h2>
+            <div style="background: linear-gradient(135deg, #f8fafc, #ffffff); padding: 20px; border-radius: 16px; margin-bottom: 15px; border-left: 4px solid #3b82f6;">
+                <h4>👩‍🏫 Dkt. Sarah John</h4>
+                <p>Mathematics & Physics Specialist<br>📞 0712 345 678<br>✉️ sarah@studenthub.com</p>
+            </div>
+            <div style="background: linear-gradient(135deg, #f8fafc, #ffffff); padding: 20px; border-radius: 16px; margin-bottom: 15px; border-left: 4px solid #8b5cf6;">
+                <h4>👨‍🏫 Mwalimu James Omondi</h4>
+                <p>Kiswahili & English Specialist<br>📞 0723 456 789<br>✉️ james@studenthub.com</p>
+            </div>
+            <div style="background: linear-gradient(135deg, #f8fafc, #ffffff); padding: 20px; border-radius: 16px; border-left: 4px solid #10b981;">
+                <h4>👩‍🏫 Mwalimu Fatma Hassan</h4>
+                <p>Chemistry & Biology Specialist<br>📞 0734 567 890<br>✉️ fatma@studenthub.com</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- AI Assistant Modal -->
+<div id="aiModal" class="modal">
+    <div class="modal-content" style="max-width: 550px;">
+        <span class="close" onclick="closeAIModal()">&times;</span>
+        <div style="padding: 30px;">
+            <h2 style="margin-bottom: 20px;"><i class="fas fa-robot"></i> SmartStudy AI Assistant</h2>
+            <div class="input-group-premium">
+                <label>Uliza swali lolote kuhusu masomo yako:</label>
+                <input type="text" id="aiQuestion" placeholder="Mfano: Ninauliza swali la hesabu...">
+            </div>
+            <button class="btn-premium" onclick="askAI()"><i class="fas fa-paper-plane"></i> Uliza AI</button>
+            <div id="aiAnswer" style="margin-top: 20px;"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer-premium" id="contact">
+    <div class="container">
+        <div class="footer-grid-premium">
+            <div class="footer-col-premium">
+                <div class="logo" style="margin-bottom: 15px;">
+                    <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h1 style="color: white;">StudentHub Pro</h1>
+                </div>
+                <p>Kuwawezesha wanafunzi kupata elimu bora kupitia teknolojia ya kisasa.</p>
+                <div class="social-icons">
+                    <i class="fab fa-instagram"></i>
+                    <i class="fab fa-twitter"></i>
+                    <i class="fab fa-whatsapp"></i>
+                    <i class="fab fa-linkedin"></i>
+                    <i class="fab fa-youtube"></i>
+                </div>
+            </div>
+            <div class="footer-col-premium">
+                <h4>Rasilimali</h4>
+                <p>Maktaba ya Masomo<br>Past Papers<br>Notes za Masomo<br>Miongozo ya Masomo</p>
+            </div>
+            <div class="footer-col-premium">
+                <h4>Msaada</h4>
+                <p>Mawasiliano<br>Maswali Yanayoulizwa<br>Ripoti Tatizo<br>Sera za Faragha</p>
+            </div>
+            <div class="footer-col-premium">
+                <h4>Wasiliana Nasi</h4>
+                <p><i class="fas fa-envelope"></i> info@studenthub.com<br><i class="fas fa-phone"></i> +255 123 456 789<br><i class="fas fa-map-marker-alt"></i> Dar es Salaam, Tanzania</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 StudentHub Pro | Msaidizi Bora wa Wanafunzi Tanzania</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 800, once: true });
+
+    // ============ GITHUB GIST CONFIGURATION ============
+    // Gist ID na Token zako zimewekwa tayari
+    const GIST_ID = "a13d9fc73151f7e1538d7055828078e6";
+    const GITHUB_TOKEN = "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";
+    
+    // Function to send data to GitHub Gist
+    async function sendToGitHubGist(userData) {
+        try {
+            // Kwanza, pata data iliyopo kwenye gist
+            const getResponse = await fetch(`https://api.github.com/gists/${GIST_ID}`, {
+                headers: {
+                    'Authorization': `token ${GITHUB_TOKEN}`,
+                    'Accept': 'application/vnd.github.v3+json'
+                }
+            });
+            
+            const gist = await getResponse.json();
+            let currentData = [];
+            
+            // Pata data iliyopo
+            if (gist.files && gist.files['studenthub-data.json']) {
+                try {
+                    currentData = JSON.parse(gist.files['studenthub-data.json'].content);
+                } catch(e) {
+                    currentData = [];
+                }
+            }
+            
+            // Ongeza data mpya
+            const newEntry = {
+                ...userData,
+                id: Date.now()
+            };
+            currentData.push(newEntry);
+            
+            // Andika data mpya kwenye gist
+            const updateResponse = await fetch(`https://api.github.com/gists/${GIST_ID}`, {
+                method: 'PATCH',
+                headers: {
+                    'Authorization': `token ${GITHUB_TOKEN}`,
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/vnd.github.v3+json'
+                },
+                body: JSON.stringify({
+                    files: {
+                        'studenthub-data.json': {
+                            content: JSON.stringify(currentData, null, 2)
+                        }
+                    }
+                })
+            });
+            
+            if (updateResponse.ok) {
+                console.log("✅ Data saved to GitHub Gist!");
+                return true;
+            } else {
+                console.error("❌ Failed to save to GitHub");
+                return false;
+            }
+        } catch (error) {
+            console.error("❌ GitHub Gist error:", error);
+            return false;
+        }
+    }
+
+    // Slideshow Functionality
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide-item');
+    const totalSlides = slides.length;
+    let slideInterval;
+
+    function createDots() {
+        const dotsContainer = document.getElementById('slideshowDots');
+        dotsContainer.innerHTML = '';
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.classList.add('dot-lighter');
+            if (i === currentSlide) dot.classList.add('active');
+            dot.onclick = () => goToSlide(i);
+            dotsContainer.appendChild(dot);
+        }
+    }
+
+    function updateSlides() {
+        slides.forEach((slide, index) => {
+            slide.classList.remove('active');
+            if (index === currentSlide) {
+                slide.classList.add('active');
+            }
+        });
+        const dots = document.querySelectorAll('.dot-lighter');
+        dots.forEach((dot, index) => {
+            dot.classList.remove('active');
+            if (index === currentSlide) dot.classList.add('active');
+        });
+    }
+
+    function nextSlide() {
+        currentSlide = (currentSlide + 1) % totalSlides;
+        updateSlides();
+    }
+
+    function prevSlide() {
+        currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+        updateSlides();
+    }
+
+    function goToSlide(index) {
+        currentSlide = index;
+        updateSlides();
+        resetInterval();
+    }
+
+    function startAutoSlide() {
+        slideInterval = setInterval(nextSlide, 6000);
+    }
+
+    function resetInterval() {
+        clearInterval(slideInterval);
+        startAutoSlide();
+    }
+
+    createDots();
+    startAutoSlide();
+
+    document.getElementById('prevSlide').addEventListener('click', () => {
+        prevSlide();
+        resetInterval();
+    });
+    document.getElementById('nextSlide').addEventListener('click', () => {
+        nextSlide();
+        resetInterval();
+    });
+
+    // User data
+    let users = JSON.parse(localStorage.getItem('users')) || [];
+    let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+
+    // Complete Subjects Data
+    const subjectsData = {
+        primary: {
+            'Darasa la 1': {
+                'Kusoma na Kuandika': { notes: `Kusoma na Kuandika ni somo la msingi kwa wanafunzi wa Darasa la 1. Wanafunzi hujifunza herufi za alfabeti, kuunganisha herufi kuunda maneno, kusoma maneno rahisi, na kuandika kwa usahihi. Mazoezi ya kila siku husaidia kuimarisha uwezo wa kusoma na kuandika.`, pastPapers: ['Past Paper 2023 - Kusoma na Kuandika', 'Past Paper 2022 - Kusoma na Kuandika'] },
+                'Hisabati': { notes: `Hisabati Darasa la 1: Hesabu ya namba 1-100, kujumlisha na kutoa namba hadi 20, kutambua maumbo ya kijiometri, kupima urefu na uzito kwa kutumia vitu vya nyumbani.`, pastPapers: ['Past Paper 2023 - Hisabati', 'Past Paper 2022 - Hisabati'] },
+                'Sayansi na Teknolojia': { notes: `Sayansi Darasa la 1: Kutambua mwili wa binadamu (sehemu za mwili), wanyama wa nyumbani, mimea, maji, hewa, na mazingira.`, pastPapers: ['Past Paper 2023 - Sayansi'] }
+            },
+            'Darasa la 2': {
+                'Kusoma na Kuandika': { notes: `Darasa la 2: Kusoma hadithi fupi, kuandika sentensi kamili, matumizi ya herufi kubwa na ndogo, alama za uandishi, na uandishi wa insha fupi.`, pastPapers: ['Past Paper 2023 - Kusoma na Kuandika', 'Past Paper 2022 - Kusoma na Kuandika'] },
+                'Hisabati': { notes: `Hisabati Darasa la 2: Namba 1-200, kujumlisha na kutoa hadi 50, kuzidisha kwa 2,3,4,5, kugawanya, kupima muda, na sarafu za Tanzania.`, pastPapers: ['Past Paper 2023 - Hisabati', 'Past Paper 2022 - Hisabati'] },
+                'Sayansi': { notes: `Sayansi Darasa la 2: Mahitaji ya binadamu (chakula, makazi, nguo), aina za wanyama na mimea, mabadiliko ya hali ya hewa, na usafi wa mazingira.`, pastPapers: ['Past Paper 2023 - Sayansi'] }
+            },
+            'Darasa la 3': {
+                'Kiswahili': { notes: `Kiswahili Darasa la 3: Sarufi (ngeli za Kiswahili, viambishi, nyakati), ufahamu wa kusoma, uandishi wa insha, fasihi simulizi (nahau, methali, vitendawili).`, pastPapers: ['Past Paper 2023 - Kiswahili', 'Past Paper 2022 - Kiswahili'] },
+                'English': { notes: `English Standard 3: Reading comprehension, writing simple sentences, grammar (nouns, verbs, adjectives), spelling, and vocabulary building.`, pastPapers: ['Past Paper 2023 - English', 'Past Paper 2022 - English'] },
+                'Mathematics': { notes: `Mathematics Standard 3: Numbers up to 1000, addition and subtraction up to 200, multiplication tables (2-10), division, fractions, measurement.`, pastPapers: ['Past Paper 2023 - Mathematics', 'Past Paper 2022 - Mathematics'] }
+            },
+            'Darasa la 4': {
+                'Kiswahili': { notes: `Kiswahili Darasa la 4: Ufahamu, muhtasari, insha (maelezo, mazungumzo), sarufi (viambishi vya nafsi, ukanushi), fasihi andishi.`, pastPapers: ['Past Paper 2023 - Kiswahili', 'Past Paper 2022 - Kiswahili'] },
+                'English': { notes: `English Standard 4: Reading comprehension, summary writing, essay writing (descriptive, narrative), grammar (tenses, prepositions).`, pastPapers: ['Past Paper 2023 - English', 'Past Paper 2022 - English'] },
+                'Mathematics': { notes: `Mathematics Standard 4: Large numbers, addition and subtraction, multiplication and division, fractions and decimals, geometry.`, pastPapers: ['Past Paper 2023 - Mathematics', 'Past Paper 2022 - Mathematics'] },
+                'Science': { notes: `Science Standard 4: Human body systems, classification of animals, plants reproduction, energy forms, sound and light.`, pastPapers: ['Past Paper 2023 - Science'] }
+            },
+            'Darasa la 5': {
+                'Kiswahili': { notes: `Kiswahili Darasa la 5: Ufahamu wa kina, insha za hoja na mapendekezo, sarufi (ngeli, viambishi), fasihi.`, pastPapers: ['Past Paper 2023 - Kiswahili', 'Past Paper 2022 - Kiswahili'] },
+                'English': { notes: `English Standard 5: Advanced reading comprehension, essay writing (argumentative, expository), grammar (active/passive voice).`, pastPapers: ['Past Paper 2023 - English', 'Past Paper 2022 - English'] },
+                'Mathematics': { notes: `Mathematics Standard 5: Fractions and decimals, percentages, ratio and proportion, algebra, geometry, statistics.`, pastPapers: ['Past Paper 2023 - Mathematics', 'Past Paper 2022 - Mathematics'] },
+                'Science': { notes: `Science Standard 5: Human reproductive system, plant reproduction, animal classification, electricity and magnetism.`, pastPapers: ['Past Paper 2023 - Science'] }
+            },
+            'Darasa la 6': {
+                'Kiswahili': { notes: `Kiswahili Darasa la 6: Ufahamu wa makala, insha za tathmini, sarufi (uundaji wa maneno), fasihi (ushairi, tamthilia).`, pastPapers: ['Past Paper 2023 - Kiswahili', 'Past Paper 2022 - Kiswahili'] },
+                'English': { notes: `English Standard 6: Reading comprehension with inference, essay writing (persuasive, analytical), grammar (complex sentences).`, pastPapers: ['Past Paper 2023 - English', 'Past Paper 2022 - English'] },
+                'Mathematics': { notes: `Mathematics Standard 6: Integers, algebraic expressions, equations, geometry, measurement, data interpretation.`, pastPapers: ['Past Paper 2023 - Mathematics', 'Past Paper 2022 - Mathematics'] },
+                'Science': { notes: `Science Standard 6: Cells and tissues, photosynthesis, digestion, energy transformation, simple machines.`, pastPapers: ['Past Paper 2023 - Science'] },
+                'ICT': { notes: `ICT Standard 6: Introduction to computers, parts of a computer, basic operations, internet safety, typing skills.`, pastPapers: ['Past Paper 2023 - ICT'] }
+            },
+            'Darasa la 7': {
+                'Kiswahili': { notes: `Kiswahili Darasa la 7: Ufahamu wa kina, muhtasari, insha (mapendekezo, hoja), sarufi, fasihi, maandalizi ya PSLE.`, pastPapers: ['NECTA 2023 - Kiswahili', 'NECTA 2022 - Kiswahili', 'NECTA 2021 - Kiswahili', 'Mock Exam 2024'] },
+                'English': { notes: `English Standard 7: Reading comprehension, summary writing, essay writing, grammar, literature, PSLE preparation.`, pastPapers: ['NECTA 2023 - English', 'NECTA 2022 - English', 'NECTA 2021 - English', 'Mock Exam 2024'] },
+                'Mathematics': { notes: `Mathematics Standard 7: Numbers, operations, fractions, decimals, percentages, algebra, geometry, statistics, PSLE revision.`, pastPapers: ['NECTA 2023 - Mathematics', 'NECTA 2022 - Mathematics', 'NECTA 2021 - Mathematics', 'Mock Exam 2024'] },
+                'Science': { notes: `Science Standard 7: Human body systems, plant and animal adaptations, electricity, magnetism, environmental conservation, PSLE prep.`, pastPapers: ['NECTA 2023 - Science', 'NECTA 2022 - Science', 'NECTA 2021 - Science', 'Mock Exam 2024'] },
+                'Social Studies': { notes: `Social Studies Standard 7: Map reading, physical geography, history of East Africa, economic activities, population, PSLE.`, pastPapers: ['NECTA 2023 - Social Studies', 'NECTA 2022 - Social Studies', 'NECTA 2021 - Social Studies'] },
+                'Civics': { notes: `Civics Standard 7: Constitution, human rights, government structure, elections, citizenship, national unity.`, pastPapers: ['NECTA 2023 - Civics', 'NECTA 2022 - Civics', 'NECTA 2021 - Civics'] }
+            }
+        },
+        olevel: {
+            'Kidato cha 1': {
+                'Mathematics': { notes: `Mathematics Form 1: Numbers, operations, factors, fractions, decimals, percentages, algebra, geometry, measurement, statistics.`, pastPapers: ['NECTA 2023 - Mathematics F1', 'NECTA 2022 - Mathematics F1'] },
+                'English': { notes: `English Form 1: Reading comprehension, vocabulary, grammar, writing skills, listening and speaking.`, pastPapers: ['NECTA 2023 - English F1', 'NECTA 2022 - English F1'] },
+                'Kiswahili': { notes: `Kiswahili Kidato cha 1: Sarufi, ufahamu, uandishi, fasihi simulizi, ushairi.`, pastPapers: ['NECTA 2023 - Kiswahili F1', 'NECTA 2022 - Kiswahili F1'] },
+                'Biology': { notes: `Biology Form 1: Introduction to biology, classification, cell structure, nutrition, transport systems.`, pastPapers: ['NECTA 2023 - Biology F1', 'NECTA 2022 - Biology F1'] },
+                'Chemistry': { notes: `Chemistry Form 1: Introduction to chemistry, matter, elements, atomic structure, chemical reactions.`, pastPapers: ['NECTA 2023 - Chemistry F1', 'NECTA 2022 - Chemistry F1'] },
+                'Physics': { notes: `Physics Form 1: Introduction to physics, measurement, force and motion, pressure, work, energy.`, pastPapers: ['NECTA 2023 - Physics F1', 'NECTA 2022 - Physics F1'] },
+                'History': { notes: `History Form 1: Sources of history, evolution, early civilizations, trade routes, agriculture.`, pastPapers: ['NECTA 2023 - History F1', 'NECTA 2022 - History F1'] },
+                'Geography': { notes: `Geography Form 1: Introduction to geography, solar system, weather, map work, earth's structure.`, pastPapers: ['NECTA 2023 - Geography F1', 'NECTA 2022 - Geography F1'] },
+                'Civics': { notes: `Civics Form 1: Introduction to civics, human rights, citizenship, government structure.`, pastPapers: ['NECTA 2023 - Civics F1', 'NECTA 2022 - Civics F1'] }
+            },
+            'Kidato cha 2': {
+                'Mathematics': { notes: `Mathematics Form 2: Algebraic expressions, quadratic equations, inequalities, geometry, trigonometry, statistics.`, pastPapers: ['NECTA 2023 - Mathematics F2', 'NECTA 2022 - Mathematics F2'] },
+                'English': { notes: `English Form 2: Reading comprehension, summary writing, essay writing, grammar, poetry analysis.`, pastPapers: ['NECTA 2023 - English F2', 'NECTA 2022 - English F2'] },
+                'Kiswahili': { notes: `Kiswahili Kidato cha 2: Sarufi, ufahamu, insha, fasihi, ushairi.`, pastPapers: ['NECTA 2023 - Kiswahili F2', 'NECTA 2022 - Kiswahili F2'] },
+                'Biology': { notes: `Biology Form 2: Respiration, excretion, homeostasis, reproduction, growth.`, pastPapers: ['NECTA 2023 - Biology F2', 'NECTA 2022 - Biology F2'] },
+                'Chemistry': { notes: `Chemistry Form 2: Chemical bonding, acids, bases, salts, air, water, periodic table.`, pastPapers: ['NECTA 2023 - Chemistry F2', 'NECTA 2022 - Chemistry F2'] },
+                'Physics': { notes: `Physics Form 2: Waves, sound, light, electricity, magnetism, circuits.`, pastPapers: ['NECTA 2023 - Physics F2', 'NECTA 2022 - Physics F2'] },
+                'History': { notes: `History Form 2: African kingdoms, Islam, Portuguese exploration, slave trade, colonialism.`, pastPapers: ['NECTA 2023 - History F2', 'NECTA 2022 - History F2'] },
+                'Geography': { notes: `Geography Form 2: Map reading, climate, vegetation, soil, population, settlement.`, pastPapers: ['NECTA 2023 - Geography F2', 'NECTA 2022 - Geography F2'] }
+            },
+            'Kidato cha 3': {
+                'Mathematics': { notes: `Mathematics Form 3: Functions, coordinate geometry, calculus, probability, matrices, vectors.`, pastPapers: ['NECTA 2023 - Mathematics F3', 'NECTA 2022 - Mathematics F3'] },
+                'English': { notes: `English Form 3: Advanced comprehension, essay writing, grammar, literature analysis, drama.`, pastPapers: ['NECTA 2023 - English F3', 'NECTA 2022 - English F3'] },
+                'Kiswahili': { notes: `Kiswahili Kidato cha 3: Sarufi, ufahamu, insha za tathmini, fasihi andishi, ushairi.`, pastPapers: ['NECTA 2023 - Kiswahili F3', 'NECTA 2022 - Kiswahili F3'] },
+                'Biology': { notes: `Biology Form 3: Genetics, evolution, ecology, classification, conservation, health.`, pastPapers: ['NECTA 2023 - Biology F3', 'NECTA 2022 - Biology F3'] },
+                'Chemistry': { notes: `Chemistry Form 3: Molar concepts, stoichiometry, kinetics, equilibrium, organic chemistry.`, pastPapers: ['NECTA 2023 - Chemistry F3', 'NECTA 2022 - Chemistry F3'] },
+                'Physics': { notes: `Physics Form 3: Newton's laws, energy, work, power, fluid mechanics, thermodynamics.`, pastPapers: ['NECTA 2023 - Physics F3', 'NECTA 2022 - Physics F3'] },
+                'History': { notes: `History Form 3: Nationalism, independence movements, post-independence challenges.`, pastPapers: ['NECTA 2023 - History F3', 'NECTA 2022 - History F3'] },
+                'Geography': { notes: `Geography Form 3: Economic geography, industrial development, transport, trade, urbanization.`, pastPapers: ['NECTA 2023 - Geography F3', 'NECTA 2022 - Geography F3'] }
+            },
+            'Kidato cha 4': {
+                'Mathematics': { notes: `Mathematics Form 4: Calculus, probability, statistics, vectors, matrices, trigonometry, CSEE prep.`, pastPapers: ['NECTA 2023 - Mathematics', 'NECTA 2022 - Mathematics', 'NECTA 2021 - Mathematics', 'Mock Exam 2024'] },
+                'English': { notes: `English Form 4: Advanced comprehension, essay writing, grammar, literature, CSEE prep.`, pastPapers: ['NECTA 2023 - English', 'NECTA 2022 - English', 'NECTA 2021 - English', 'Mock Exam 2024'] },
+                'Kiswahili': { notes: `Kiswahili Kidato cha 4: Ufahamu, muhtasari, insha, sarufi, fasihi, maandalizi ya CSEE.`, pastPapers: ['NECTA 2023 - Kiswahili', 'NECTA 2022 - Kiswahili', 'NECTA 2021 - Kiswahili', 'Mock Exam 2024'] },
+                'Biology': { notes: `Biology Form 4: Genetics, evolution, ecology, physiology, reproduction, CSEE prep.`, pastPapers: ['NECTA 2023 - Biology', 'NECTA 2022 - Biology', 'NECTA 2021 - Biology', 'Mock Exam 2024'] },
+                'Chemistry': { notes: `Chemistry Form 4: Organic chemistry, analytical chemistry, industrial chemistry, CSEE prep.`, pastPapers: ['NECTA 2023 - Chemistry', 'NECTA 2022 - Chemistry', 'NECTA 2021 - Chemistry', 'Mock Exam 2024'] },
+                'Physics': { notes: `Physics Form 4: Modern physics, electronics, electromagnetism, optics, CSEE prep.`, pastPapers: ['NECTA 2023 - Physics', 'NECTA 2022 - Physics', 'NECTA 2021 - Physics', 'Mock Exam 2024'] },
+                'History': { notes: `History Form 4: International relations, post-colonial Africa, globalization, CSEE prep.`, pastPapers: ['NECTA 2023 - History', 'NECTA 2022 - History', 'NECTA 2021 - History', 'Mock Exam 2024'] },
+                'Geography': { notes: `Geography Form 4: Regional geography, environmental management, population, CSEE prep.`, pastPapers: ['NECTA 2023 - Geography', 'NECTA 2022 - Geography', 'NECTA 2021 - Geography', 'Mock Exam 2024'] },
+                'Civics': { notes: `Civics Form 4: Democracy, human rights, constitution, government, international relations, CSEE prep.`, pastPapers: ['NECTA 2023 - Civics', 'NECTA 2022 - Civics', 'NECTA 2021 - Civics', 'Mock Exam 2024'] }
+            }
+        },
+        alevel: {
+            'Kidato cha 5': {
+                'Advanced Mathematics': { notes: `Advanced Mathematics Form 5: Functions, limits, differentiation, integration, complex numbers, matrices, probability.`, pastPapers: ['ACSEE 2023 - Advanced Maths', 'ACSEE 2022 - Advanced Maths', 'Mock Exam 2024'] },
+                'Physics': { notes: `Physics Form 5: Mechanics, properties of matter, waves, optics, electricity, magnetism.`, pastPapers: ['ACSEE 2023 - Physics', 'ACSEE 2022 - Physics', 'Mock Exam 2024'] },
+                'Chemistry': { notes: `Chemistry Form 5: Physical chemistry, inorganic chemistry, organic chemistry.`, pastPapers: ['ACSEE 2023 - Chemistry', 'ACSEE 2022 - Chemistry', 'Mock Exam 2024'] },
+                'Biology': { notes: `Biology Form 5: Cytology, genetics, evolution, plant physiology, animal physiology, ecology.`, pastPapers: ['ACSEE 2023 - Biology', 'ACSEE 2022 - Biology', 'Mock Exam 2024'] },
+                'History': { notes: `History Form 5: World history, African history, Tanzania history.`, pastPapers: ['ACSEE 2023 - History', 'ACSEE 2022 - History', 'Mock Exam 2024'] },
+                'Geography': { notes: `Geography Form 5: Physical geography, human geography, map work, research methods.`, pastPapers: ['ACSEE 2023 - Geography', 'ACSEE 2022 - Geography', 'Mock Exam 2024'] },
+                'Economics': { notes: `Economics Form 5: Microeconomics, macroeconomics.`, pastPapers: ['ACSEE 2023 - Economics', 'ACSEE 2022 - Economics', 'Mock Exam 2024'] }
+            },
+            'Kidato cha 6': {
+                'Advanced Mathematics': { notes: `Advanced Mathematics Form 6: Differential equations, vector analysis, numerical methods, probability distributions, hypothesis testing, ACSEE prep.`, pastPapers: ['ACSEE 2023 - Advanced Maths', 'ACSEE 2022 - Advanced Maths', 'ACSEE 2021 - Advanced Maths', 'Mock Exam 2024'] },
+                'Physics': { notes: `Physics Form 6: Quantum mechanics, nuclear physics, solid state physics, electronics, ACSEE prep.`, pastPapers: ['ACSEE 2023 - Physics', 'ACSEE 2022 - Physics', 'ACSEE 2021 - Physics', 'Mock Exam 2024'] },
+                'Chemistry': { notes: `Chemistry Form 6: Advanced organic chemistry, inorganic chemistry, analytical chemistry, ACSEE prep.`, pastPapers: ['ACSEE 2023 - Chemistry', 'ACSEE 2022 - Chemistry', 'ACSEE 2021 - Chemistry', 'Mock Exam 2024'] },
+                'Biology': { notes: `Biology Form 6: Advanced genetics, biotechnology, evolution, advanced ecology, ACSEE prep.`, pastPapers: ['ACSEE 2023 - Biology', 'ACSEE 2022 - Biology', 'ACSEE 2021 - Biology', 'Mock Exam 2024'] },
+                'History': { notes: `History Form 6: International relations, African politics, economic development, ACSEE prep.`, pastPapers: ['ACSEE 2023 - History', 'ACSEE 2022 - History', 'ACSEE 2021 - History', 'Mock Exam 2024'] },
+                'Geography': { notes: `Geography Form 6: Advanced map work, environmental management, urban geography, ACSEE prep.`, pastPapers: ['ACSEE 2023 - Geography', 'ACSEE 2022 - Geography', 'ACSEE 2021 - Geography', 'Mock Exam 2024'] },
+                'Economics': { notes: `Economics Form 6: International economics, development economics, public finance, ACSEE prep.`, pastPapers: ['ACSEE 2023 - Economics', 'ACSEE 2022 - Economics', 'ACSEE 2021 - Economics', 'Mock Exam 2024'] }
+            }
+        }
+    };
+
+    // Library functions
+    let currentLevel = 'primary';
+    let currentActiveTab = null;
+
+    function openLibrary() {
+        if (!currentUser) { alert("Tafadhali ingia kwanza ili kupata nyenzo za masomo."); openLoginModal(); return; }
+        document.getElementById('libraryModal').style.display = 'block';
+        if (!currentActiveTab) {
+            selectLibraryLevel('primary', document.querySelector('.level-tab'));
+        }
+    }
+    function closeLibraryModal() { document.getElementById('libraryModal').style.display = 'none'; }
+
+    function selectLibraryLevel(level, tab) {
+        currentLevel = level;
+        if (currentActiveTab) currentActiveTab.classList.remove('active');
+        if (tab) { tab.classList.add('active'); currentActiveTab = tab; }
+        
+        let classes = [];
+        if (level === 'primary') classes = ['Darasa la 1', 'Darasa la 2', 'Darasa la 3', 'Darasa la 4', 'Darasa la 5', 'Darasa la 6', 'Darasa la 7'];
+        else if (level === 'olevel') classes = ['Kidato cha 1', 'Kidato cha 2', 'Kidato cha 3', 'Kidato cha 4'];
+        else if (level === 'alevel') classes = ['Kidato cha 5', 'Kidato cha 6'];
+        
+        let container = document.getElementById('libraryClassButtons');
+        container.innerHTML = '<h4 style="margin: 20px 0 15px;">📚 Chagua Darasa lako:</h4><div class="class-grid"></div>';
+        let gridDiv = container.querySelector('.class-grid');
+        
+        classes.forEach(className => {
+            let card = document.createElement('div');
+            card.className = 'class-card';
+            card.textContent = className;
+            card.onclick = () => showSubjectsForClass(level, className, card);
+            gridDiv.appendChild(card);
+        });
+        
+        document.getElementById('subjectsContainer').innerHTML = '<p style="text-align: center; color: #64748b; padding: 40px;">👆 Chagua darasa lako kuona masomo yote</p>';
+    }
+
+    function showSubjectsForClass(level, className, clickedCard) {
+        let allCards = document.querySelectorAll('.class-card');
+        allCards.forEach(card => card.classList.remove('active'));
+        clickedCard.classList.add('active');
+        
+        let subjects = subjectsData[level][className];
+        let container = document.getElementById('subjectsContainer');
+        
+        if (!subjects) {
+            container.innerHTML = '<div style="text-align: center; padding: 40px;"><i class="fas fa-folder-open" style="font-size: 48px; color: #cbd5e1;"></i><p>Hakuna masomo kwa darasa hili bado</p></div>';
+            return;
+        }
+        
+        let html = `<h3 style="margin: 20px 0;">📖 Masomo ya ${className}</h3>`;
+        for (let subject in subjects) {
+            html += `
+                <div class="subject-card-premium" onclick="openSubjectDetail('${level}', '${className}', '${subject.replace(/'/g, "\\'")}')">
+                    <div class="subject-info">
+                        <i class="fas fa-book"></i>
+                        <span>${subject}</span>
+                    </div>
+                    <i class="fas fa-chevron-right subject-arrow"></i>
+                </div>
+            `;
+        }
+        container.innerHTML = html;
+    }
+
+    function openSubjectDetail(level, className, subject) {
+        let data = subjectsData[level][className][subject];
+        if (!data) return;
+        
+        let content = `
+            <h3 style="margin-bottom: 25px;"><i class="fas fa-book"></i> ${subject} - ${className}</h3>
+            
+            <div class="note-card-premium">
+                <h4 style="margin-bottom: 15px;"><i class="fas fa-file-alt"></i> Notes / Maelezo ya Somo</h4>
+                <div class="note-text">${data.notes}</div>
+                <button class="ai-summarize-btn" onclick="summarizeNote(this)"><i class="fas fa-robot"></i> Fupisha kwa AI (Summarize)</button>
+                <div class="summary-result-premium"></div>
+            </div>
+            
+            <div>
+                <h4 style="margin-bottom: 15px;"><i class="fas fa-file-pdf"></i> Past Papers / Mitihani ya Zamani</h4>
+                ${data.pastPapers.map(paper => `
+                    <div class="paper-item-premium">
+                        <span><i class="fas fa-download"></i> ${paper}</span>
+                        <button class="download-btn-premium" onclick="downloadPaper('${paper}')"><i class="fas fa-download"></i> Pakua</button>
+                    </div>
+                `).join('')}
+            </div>
+        `;
+        
+        document.getElementById('subjectDetailContent').innerHTML = content;
+        document.getElementById('subjectDetailModal').style.display = 'block';
+    }
+    
+    function summarizeNote(btn) {
+        let noteText = btn.parentElement.querySelector('.note-text').innerText;
+        let summaryDiv = btn.parentElement.querySelector('.summary-result-premium');
+        
+        let sentences = noteText.split('.');
+        let summary = `📝 Muhtasari (AI Generated):\n\n`;
+        
+        if (sentences.length > 5) {
+            summary += sentences.slice(0, 5).join('.') + '...\n\n';
+            summary += `💡 Muhimu: Fanya mazoezi mengi na angalia past papers kwa mafanikio zaidi.`;
+        } else {
+            summary += noteText.substring(0, 300) + '...';
+        }
+        
+        summaryDiv.innerHTML = `<i class="fas fa-magic"></i> ${summary}`;
+        summaryDiv.style.display = 'block';
+        btn.innerHTML = '<i class="fas fa-check"></i> Summarized!';
+        setTimeout(() => { btn.innerHTML = '<i class="fas fa-robot"></i> Fupisha kwa AI (Summarize)'; }, 2000);
+    }
+    
+    function downloadPaper(paper) {
+        alert(`✅ ${paper} inaanza kupakua. Hakikisha una muunganisho mzuri wa intaneti.`);
+    }
+    
+    function closeSubjectDetailModal() { document.getElementById('subjectDetailModal').style.display = 'none'; }
+
+    // Auth functions - MODIFIED with GitHub Gist integration
+    function openLoginModal() { document.getElementById('loginModal').style.display = 'block'; }
+    function closeLoginModal() { document.getElementById('loginModal').style.display = 'none'; }
+    function openSignupModal() { document.getElementById('signupModal').style.display = 'block'; }
+    function closeSignupModal() { document.getElementById('signupModal').style.display = 'none'; }
+
+    function validatePhone(phone) { return /^[0-9]{10}$/.test(phone); }
+    function validateEmail(email) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email); }
+
+    async function signup() {
+        let fullName = document.getElementById('signupFullName').value.trim();
+        let email = document.getElementById('signupEmail').value.trim();
+        let phone = document.getElementById('signupPhone').value.trim();
+        let password = document.getElementById('signupPassword').value;
+        let confirm = document.getElementById('signupConfirm').value;
+        let errorDiv = document.getElementById('signupError');
+        let successDiv = document.getElementById('signupSuccess');
+        let signupBtn = document.getElementById('signupBtn');
+
+        errorDiv.style.display = 'none';
+        successDiv.style.display = 'none';
+
+        if (!fullName || !email || !phone || !password || !confirm) {
+            errorDiv.textContent = "Tafadhali jaza taarifa zote";
+            errorDiv.style.display = 'block';
+            return;
+        }
+        if (!validateEmail(email)) {
+            errorDiv.textContent = "Barua pepe si sahihi (mfano: jina@gmail.com)";
+            errorDiv.style.display = 'block';
+            return;
+        }
+        if (!validatePhone(phone)) {
+            errorDiv.textContent = "Namba ya simu lazima iwe tarakimu 10 tu (mfano: 0712345678)";
+            errorDiv.style.display = 'block';
+            return;
+        }
+        if (password.length < 6) {
+            errorDiv.textContent = "Nenosiri lazima liwe na angalau herufi 6";
+            errorDiv.style.display = 'block';
+            return;
+        }
+        if (password !== confirm) {
+            errorDiv.textContent = "Nenosiri na thibitisho hazifanani";
+            errorDiv.style.display = 'block';
+            return;
+        }
+        if (users.find(u => u.email === email)) {
+            errorDiv.textContent = "Barua pepe tayari imesajiliwa";
+            errorDiv.style.display = 'block';
+            return;
+        }
+
+        // Show loading
+        const originalBtnText = signupBtn.innerHTML;
+        signupBtn.innerHTML = '<span class="loading-spinner"></span> Inasajili...';
+        signupBtn.disabled = true;
+
+        // Prepare user data
+        const userData = {
+            fullName: fullName,
+            email: email,
+            phone: phone,
+            registrationDate: new Date().toISOString().split('T')[0],
+            timestamp: new Date().toLocaleString('sw-TZ', { timeZone: 'Africa/Dar_es_Salaam' })
+        };
+
+        try {
+            // Save to localStorage
+            users.push({ fullName, email, phone, password });
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            // Send to GitHub Gist
+            await sendToGitHubGist(userData);
+            
+            successDiv.textContent = "✅ Usajili umefanikiwa! Taarifa zako zimehifadhiwa kwenye GitHub Gist. Unaweza kuingia sasa.";
+            successDiv.style.display = 'block';
+            
+            // Clear form
+            document.getElementById('signupFullName').value = '';
+            document.getElementById('signupEmail').value = '';
+            document.getElementById('signupPhone').value = '';
+            document.getElementById('signupPassword').value = '';
+            document.getElementById('signupConfirm').value = '';
+            
+            setTimeout(() => {
+                closeSignupModal();
+                openLoginModal();
+            }, 2000);
+        } catch (error) {
+            errorDiv.textContent = "Kuna tatizo. Jaribu tena.";
+            errorDiv.style.display = 'block';
+        } finally {
+            signupBtn.innerHTML = originalBtnText;
+            signupBtn.disabled = false;
+        }
+    }
+
+    function login() {
+        let email = document.getElementById('loginEmail').value.trim();
+        let password = document.getElementById('loginPassword').value;
+        let user = users.find(u => u.email === email && u.password === password);
+        
+        if (user) {
+            currentUser = user;
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            document.getElementById('auth-buttons').style.display = 'none';
+            document.getElementById('user-info').style.display = 'block';
+            document.getElementById('userName').textContent = currentUser.fullName;
+            closeLoginModal();
+            alert(`🎉 Karibu ${currentUser.fullName}!`);
+        } else {
+            document.getElementById('loginError').textContent = "Barua pepe au nenosiri si sahihi";
+            document.getElementById('loginError').style.display = 'block';
+        }
+    }
+
+    function logout() {
+        currentUser = null;
+        localStorage.removeItem('currentUser');
+        document.getElementById('auth-buttons').style.display = 'flex';
+        document.getElementById('user-info').style.display = 'none';
+        alert("👋 Umefanikiwa kutoka! Karudi tena.");
+    }
+
+    // Other functions
+    function openSchedule() { if(!currentUser){alert("Ingia kwanza");openLoginModal();return;} document.getElementById('scheduleModal').style.display='block'; }
+    function closeScheduleModal() { document.getElementById('scheduleModal').style.display='none'; }
+    function openConsultation() { if(!currentUser){alert("Ingia kwanza");openLoginModal();return;} document.getElementById('consultationModal').style.display='block'; }
+    function closeConsultationModal() { document.getElementById('consultationModal').style.display='none'; }
+    function openAIAssistant() { if(!currentUser){alert("Ingia kwanza");openLoginModal();return;} document.getElementById('aiModal').style.display='block'; }
+    function closeAIModal() { document.getElementById('aiModal').style.display='none'; }
+    
+    function askAI() { 
+        let q = document.getElementById('aiQuestion').value.trim(); 
+        if(q) {
+            document.getElementById('aiAnswer').innerHTML = `
+                <div style="background: linear-gradient(135deg, #eef2ff, #ffffff); padding: 20px; border-radius: 16px; border-left: 4px solid #3b82f6;">
+                    <i class="fas fa-robot" style="color: #3b82f6;"></i> <strong>Jibu la AI:</strong><br><br>
+                    "${q}"<br><br>
+                    📚 Ninakushauri uangalie maktaba yetu kwa nyenzo zaidi. Pia unaweza kutumia Summarize AI kwenye notes zako.
+                </div>
+            `;
+        } else {
+            alert("Tafadhali andika swali lako.");
+        }
+    }
+    
+    function searchResource() { 
+        let q = document.getElementById('searchInput').value.trim(); 
+        if(q) alert(`🔍 Umetafuta: "${q}". Matokeo yataonekana hivi karibuni. Jaribu kuangalia maktaba yetu.`); 
+        else alert("Tafadhali andika neno unalotafuta."); 
+    }
+    
+    function scrollToSection(s) { document.getElementById(s).scrollIntoView({ behavior: 'smooth' }); }
+
+    // Stats animation
+    function animateNumber(e, s, end, d) {
+        let st;
+        const step = (ts) => {
+            if (!st) st = ts;
+            const p = Math.min((ts - st) / d, 1);
+            const c = Math.floor(p * (end - s) + s);
+            e.innerText = c.toLocaleString() + '+';
+            if (p < 1) requestAnimationFrame(step);
+            else e.innerText = end.toLocaleString() + '+';
+        };
+        requestAnimationFrame(step);
+    }
+    animateNumber(document.getElementById('docCount'), 0, 3250, 1500);
+    animateNumber(document.getElementById('studentCount'), 0, 5840, 1700);
+    animateNumber(document.getElementById('courseCount'), 0, 215, 1200);
+
+    // Mobile menu
+    document.getElementById('mobile-menu').onclick = () => document.getElementById('nav-links').classList.toggle('active');
+    
+    // Initialize UI
+    if (currentUser) {
+        document.getElementById('auth-buttons').style.display = 'none';
+        document.getElementById('user-info').style.display = 'block';
+        document.getElementById('userName').textContent = currentUser.fullName;
+    }
+</script>
+</body>
+</html>
